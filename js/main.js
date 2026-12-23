@@ -84,9 +84,9 @@ burger.addEventListener('click', () => setMenu(!menu.classList.contains('show'))
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('show')) { setMenu(false); burger.focus(); } });
 
-/* Scroll: progress line, current section, slow turn of the Pro badge */
+/* Scroll: progress line, current section (main menu and a case study's "On this page"), slow turn of the Pro badge */
 // Only links to sections on this page are tracked; on other pages the link set by the HTML stays lit
-const targets = $$('nav a[href^="#"]').map(a => [a, $(a.getAttribute('href'))]).filter(([, s]) => s);
+const targets = $$('nav a[href^="#"], .toc a').map(a => [a, $(a.getAttribute('href'))]).filter(([, s]) => s);
 const pro = $('.pro');
 let queued = false;
 function onScroll() {
@@ -165,24 +165,6 @@ tabs.forEach((t, i) => {
     const next = tabs[(i + step + tabs.length) % tabs.length]; pick(next); next.focus();
   });
 });
-
-/* Project details: the popup shows the text and image of the card that was clicked */
-const project = $('#project');
-if (project) {
-  const cover = $('.cover', project);
-  $$('[data-open]').forEach(b => b.addEventListener('click', () => {
-    const item = b.closest('.work, .card'), img = $('.shot img', item);
-    cover.hidden = !img;
-    if (img) { cover.src = img.currentSrc || img.src; cover.alt = img.alt; }
-    $('#pt').textContent = $('h3', item).textContent;
-    $('.sub', project).textContent = $('.sub', item).textContent;
-    $('.facts', project).replaceChildren(...$$('.facts li', item).map(li => li.cloneNode(true)));
-    $('.about', project).textContent = $('.about', item).textContent;
-    project.showModal();
-  }));
-  $('.close', project).addEventListener('click', () => project.close());
-  project.addEventListener('click', e => { if (e.target === project) project.close(); });
-}
 
 /* All Works: filter by category */
 const filters = $$('.filters button'), cards = $$('.card');
