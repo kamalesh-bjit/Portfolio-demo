@@ -1,0 +1,25 @@
+# Kamalesh, UI/UX Designer
+
+Portfolio website built from my Figma design. Plain HTML, CSS and JavaScript, with no build step.
+
+## Run it
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+npx serve .
+```
+
+## Edit it
+
+| What | Where |
+| --- | --- |
+| Email, booking and social links | `LINKS` at the top of `js/main.js` |
+| Text, jobs, projects, prices, reviews | `index.html` |
+| Colors, type and layout | `css/style.css` (colors are at the top, in `:root`) |
+| Embedded fonts and hero ring artwork | `css/fonts.css` |
+| Images and icons | `assets/` |
+
+## Put it online with GitHub Pages
+
+In the repository, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", pick `main` and `/ (root)`, and save.
