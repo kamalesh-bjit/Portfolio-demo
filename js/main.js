@@ -5,13 +5,12 @@
 const LINKS = {
   email: '',      // you@example.com
   calendar: '',   // https://cal.com/you or https://calendly.com/you
-  allWork: '',    // where "View All" goes, e.g. your Behance profile
   linkedin: '',
   twitter: '',
   behance: '',
   dribbble: ''
 };
-const NAMES = { email: 'Email address', calendar: 'Booking link', allWork: 'Full project gallery', linkedin: 'LinkedIn link', twitter: 'Twitter link', behance: 'Behance link', dribbble: 'Dribbble link' };
+const NAMES = { email: 'Email address', calendar: 'Booking link', linkedin: 'LinkedIn link', twitter: 'Twitter link', behance: 'Behance link', dribbble: 'Dribbble link' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -37,7 +36,7 @@ $$('[data-link]').forEach(a => {
   } else {
     a.addEventListener('click', e => {
       // Email and call buttons still scroll to the contact section
-      if (a.closest('#contact') || key === 'allWork') e.preventDefault();
+      if (a.closest('#contact')) e.preventDefault();
       say(`${NAMES[key]} coming soon`);
     });
   }
@@ -76,7 +75,7 @@ const counter = new IntersectionObserver(entries => {
     if (t < 1) requestAnimationFrame(tick);
   });
 }, { threshold: .4 });
-if (!calm) counter.observe($('.stats'));
+if (!calm && $('.stats')) counter.observe($('.stats'));
 
 /* Menu */
 const menu = $('#menu'), burger = $('.burger');
@@ -86,13 +85,15 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false);
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('show')) { setMenu(false); burger.focus(); } });
 
 /* Scroll: progress line, current section, slow turn of the Pro badge */
-const targets = $$('nav a').map(a => [a, $(a.getAttribute('href'))]);
+// Only links to sections on this page are tracked; on other pages the link set by the HTML stays lit
+const targets = $$('nav a[href^="#"]').map(a => [a, $(a.getAttribute('href'))]).filter(([, s]) => s);
+const pro = $('.pro');
 let queued = false;
 function onScroll() {
   queued = false;
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   $('.progress').style.setProperty('--p', max > 0 ? y / max : 0);
-  if (!calm) $('.pro').style.setProperty('--spin', y * .12 + 'deg');
+  if (!calm && pro) pro.style.setProperty('--spin', y * .12 + 'deg');
   targets.forEach(([a, s]) => {
     const r = s.getBoundingClientRect(), on = r.top < innerHeight * .4 && r.bottom > innerHeight * .4;
     a.classList.toggle('on', on);
@@ -104,7 +105,7 @@ onScroll();
 
 /* Hero light: drifts along the rings, and follows the pointer when there is one */
 const hero = $('.hero'), rings = $('.rings'), photo = $('.photo');
-if (!calm) {
+if (!calm && hero) {
   let goal = null, x = 330, y = 470, visible = true;
   const heroSeen = new IntersectionObserver(([en]) => { if (en.isIntersecting && !visible) { visible = true; requestAnimationFrame(drift); } else visible = en.isIntersecting; });
   heroSeen.observe(hero);
@@ -165,8 +166,43 @@ tabs.forEach((t, i) => {
   });
 });
 
-/* Project details */
+/* Project details: the popup shows the text and image of the card that was clicked */
 const project = $('#project');
-$$('[data-open]').forEach(b => b.addEventListener('click', () => project.showModal()));
-$('.close').addEventListener('click', () => project.close());
-project.addEventListener('click', e => { if (e.target === project) project.close(); });
+if (project) {
+  const cover = $('.cover', project);
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const item = b.closest('.work, .card'), img = $('.shot img', item);
+    cover.hidden = !img;
+    if (img) { cover.src = img.currentSrc || img.src; cover.alt = img.alt; }
+    $('#pt').textContent = $('h3', item).textContent;
+    $('.sub', project).textContent = $('.sub', item).textContent;
+    $('.facts', project).replaceChildren(...$$('.facts li', item).map(li => li.cloneNode(true)));
+    $('.about', project).textContent = $('.about', item).textContent;
+    project.showModal();
+  }));
+  $('.close', project).addEventListener('click', () => project.close());
+  project.addEventListener('click', e => { if (e.target === project) project.close(); });
+}
+
+/* All Works: filter by category */
+const filters = $$('.filters button'), cards = $$('.card');
+if (filters.length) {
+  const has = (card, tag) => tag === 'all' || card.dataset.tags.split(/\s+/).includes(tag);
+  filters.forEach(b => { $('.n', b).textContent = cards.filter(c => has(c, b.dataset.filter)).length; });
+  function show(tag) {
+    let n = 0;
+    cards.forEach(c => {
+      const on = has(c, tag);
+      c.hidden = !on;
+      c.classList.remove('in');
+      if (on) { c.style.setProperty('--i', n++); void c.offsetWidth; c.classList.add('in'); }
+    });
+    $('.shown').textContent = `Showing ${n} ${n === 1 ? 'project' : 'projects'}`;
+    $('.none').hidden = n > 0;
+  }
+  filters.forEach(b => b.addEventListener('click', () => {
+    filters.forEach(o => o.setAttribute('aria-pressed', o === b));
+    show(b.dataset.filter);
+  }));
+  $('.shown').textContent = `Showing ${cards.length} projects`;
+}
