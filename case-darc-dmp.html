@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DARC DMP Case Study, Kamalesh, UI/UX Designer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DARC DMP case study: a road crash reporting app for the Dhaka Metropolitan Police traffic division, designed for Android, iOS and Web.">
+<meta name="theme-color" content="#030712">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!--
+  DRAFT COPY. The problem, users, empathy map, journey and results below were
+  written from the project summary and the app screens. Check every line and
+  replace it with what your research and the launch actually showed.
+  To make a new case study, copy case-study-template.html instead.
+-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a href="index.html" aria-label="Kamalesh, home"><img src="assets/logo.png" alt="" width="32" height="32"></a>
+    <nav id="menu" aria-label="Main"><a href="works.html" class="on">Work</a><a href="index.html#process">Process</a><a href="index.html#experience">Experience</a><a href="index.html#service">Service</a></nav>
+    <a class="contact" href="index.html#contact">Contact</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="works.html">All Works</a></li><li><span aria-current="page">DARC DMP</span></li></ol>
+      <h1 class="split">DARC DMP</h1>
+      <p class="lede">A road crash reporting app for the Dhaka Metropolitan Police, used by traffic officers at the scene of a crash.</p>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>Dhaka Metropolitan Police</dd></div>
+        <div><dt>Project</dt><dd>Road Traffic Safety</dd></div>
+        <div><dt>Platforms</dt><dd>Android, iOS, Web</dd></div>
+        <div><dt>Scope</dt><dd>50 Pages, Light Theme</dd></div>
+      </dl>
+      <div class="cover-shot"><img src="assets/darc.webp" alt="DARC DMP app screens: new record form, record lists and filters" width="1020" height="680"></div>
+    </div>
+  </section>
+
+  <section class="wrap case">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#users">Target Users</a></li><li><a href="#empathy">Empathy Map</a></li><li><a href="#journey">User Journey</a></li><li><a href="#solution">Solution</a></li><li><a href="#process-steps">Process</a></li><li><a href="#results">Results</a></li></ul>
+    </aside>
+
+    <div class="chapters">
+      <section class="chapter" id="overview">
+        <p class="eyebrow"><span>01</span>Overview</p>
+        <h2>Crash data, captured at the scene</h2>
+        <p>DARC stands for Database and Analysis of Road Crash. The app gives DMP traffic officers one place to record a crash while they are still on site: what happened, where, who was involved and the evidence. Supervisors review the records, and the data feeds road safety analysis on the web.</p>
+        <ul class="figs">
+          <li class="fig glow"><b>50</b><span>Pages designed</span></li>
+          <li class="fig glow"><b>3</b><span>Platforms: Android, iOS, Web</span></li>
+          <li class="fig glow"><b>1</b><span>Shared flow from scene to analysis</span></li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="problem">
+        <p class="eyebrow"><span>02</span>Problem</p>
+        <h2>Paper reports slowed everything down</h2>
+        <p>Crash details were noted by hand at the scene and typed into a system later. Records arrived late, fields were missed and the same information was entered twice, which made the data hard to trust for safety planning.</p>
+        <ul class="points">
+          <li class="point glow"><span class="orb"><img src="assets/keyboard.svg" alt="" width="24" height="24"></span><h3>Double entry</h3><p>Officers wrote notes on site, then re-typed them at the station.</p></li>
+          <li class="point glow"><span class="orb"><img src="assets/global.svg" alt="" width="24" height="24"></span><h3>Incomplete records</h3><p>Location, time and vehicle details were often missing or vague.</p></li>
+          <li class="point glow"><span class="orb"><img src="assets/video.svg" alt="" width="24" height="24"></span><h3>No clear status</h3><p>Nobody could tell which reports were submitted, pending or approved.</p></li>
+        </ul>
+        <h3 class="sub-head">Goals</h3>
+        <ul class="goals">
+          <li><img src="assets/tick.svg" alt="" width="24" height="24">Let an officer file a complete record in one sitting, at the scene.</li>
+          <li><img src="assets/tick.svg" alt="" width="24" height="24">Make the required fields obvious and the optional ones easy to skip.</li>
+          <li><img src="assets/tick.svg" alt="" width="24" height="24">Show the status of every record from draft to approval.</li>
+          <li><img src="assets/tick.svg" alt="" width="24" height="24">Give analysts clean, consistent data on the web.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="users">
+        <p class="eyebrow"><span>03</span>Target Users</p>
+        <h2>Who the app is for</h2>
+        <p>Three groups touch every record, each with a different device and a different job to do.</p>
+        <ul class="users">
+          <li class="user glow"><span class="tag">Primary</span><h3>Traffic Officer</h3><p class="role-of">On the road, mobile</p><p>Arrives first, secures the scene and records the crash on a phone, often under time pressure and in bright sunlight.</p><p class="need"><b>Needs</b>Fast entry, big touch targets, work without signal.</p></li>
+          <li class="user glow"><span class="tag">Secondary</span><h3>Supervisor</h3><p class="role-of">At the station, mobile &amp; web</p><p>Reviews submitted records, asks for corrections and approves them.</p><p class="need"><b>Needs</b>A clear queue of what is waiting for review.</p></li>
+          <li class="user glow"><span class="tag">Secondary</span><h3>Analyst</h3><p class="role-of">Office, web</p><p>Uses approved records to find crash hotspots and report on road safety.</p><p class="need"><b>Needs</b>Complete, consistent data with good filters.</p></li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="empathy">
+        <p class="eyebrow"><span>04</span>Empathy Map</p>
+        <h2>A shift in the officer’s shoes</h2>
+        <p>Built for the primary user, the traffic officer at the scene of a crash.</p>
+        <div class="empathy">
+          <div class="quad glow"><h3>Says</h3><ul><li>“I need to clear the road first.”</li><li>“This form has too many fields.”</li><li>“The network drops on some roads.”</li></ul></div>
+          <div class="quad glow"><h3>Thinks</h3><ul><li>Did I capture everything the report needs?</li><li>I’ll finish the details back at the station.</li><li>Will this get sent back to me?</li></ul></div>
+          <div class="quad glow"><h3>Does</h3><ul><li>Notes details on paper or from memory.</li><li>Takes photos on a personal phone.</li><li>Re-types the report later.</li></ul></div>
+          <div class="quad glow"><h3>Feels</h3><ul><li>Under pressure and rushed.</li><li>Worried about making mistakes.</li><li>Frustrated by doing the same work twice.</li></ul></div>
+          <p class="persona"><b>Traffic Officer</b><span>At the scene</span></p>
+        </div>
+      </section>
+
+      <section class="chapter" id="journey">
+        <p class="eyebrow"><span>05</span>User Journey</p>
+        <h2>From crash to approved record</h2>
+        <p>The journey before DARC, with the pain points that shaped the design. Scroll sideways to see every stage.</p>
+        <div class="journey" tabindex="0" role="region" aria-label="User journey map">
+          <table>
+            <thead><tr><th scope="col"><span class="sr">Stage</span></th><th scope="col">Arrive</th><th scope="col">Secure scene</th><th scope="col">Collect details</th><th scope="col">Write report</th><th scope="col">Submit</th><th scope="col">Review</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Doing</th><td>Reaches the crash, calls control room</td><td>Clears traffic, helps the injured</td><td>Notes vehicles, people and location</td><td>Fills the report back at the station</td><td>Hands over or uploads the report</td><td>Waits for supervisor approval</td></tr>
+              <tr><th scope="row">Thinking</th><td>“How bad is it?”</td><td>“Safety comes first.”</td><td>“Am I missing anything?”</td><td>“What was that plate number?”</td><td>“Did it go through?”</td><td>“Will it come back?”</td></tr>
+              <tr class="mood"><th scope="row">Feeling</th><td colspan="6"><div class="curve">
+                <svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="50,55 150,85 250,60 350,80 450,45 550,30"/></svg>
+                <span style="--i:0;--y:55">Alert</span><span style="--i:1;--y:85">Stressed</span><span style="--i:2;--y:60">Rushed</span><span style="--i:3;--y:80">Frustrated</span><span style="--i:4;--y:45">Unsure</span><span style="--i:5;--y:30">Relieved</span>
+              </div></td></tr>
+              <tr><th scope="row">Pain points</th><td>No quick way to start a record</td><td>Hands are busy, no time for forms</td><td>Paper notes get lost or smudged</td><td>Details forgotten, typed twice</td><td>No proof it was received</td><td>No visible status</td></tr>
+              <tr class="opp"><th scope="row">Opportunities</th><td>One tap “Add New Record”</td><td>Save a draft, finish later</td><td>Step-by-step form with location from GPS</td><td>Record once, on site</td><td>Works offline, syncs when online</td><td>Status lists: unsubmitted, unapproved, submitted</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="chapter" id="solution">
+        <p class="eyebrow"><span>06</span>Solution</p>
+        <h2>One guided flow, from scene to approval</h2>
+        <p>The app turns the paper report into short steps an officer can finish on site, and keeps every record visible until it is approved.</p>
+        <div class="cover-shot"><img src="assets/darc.webp" alt="DARC DMP screens: step-by-step new record form, record status lists and date filters" width="1020" height="680" loading="lazy"></div>
+        <ul class="features">
+          <li class="glow"><span class="num-tag">01</span><h3>Step-by-step record</h3><p>The new record form is split into steps such as incident details and location, with a progress bar so officers always know how much is left.</p></li>
+          <li class="glow"><span class="num-tag">02</span><h3>Status at a glance</h3><p>Records are grouped into Unsubmitted, Unapproved, Submitted and All, so nothing gets lost between the scene and the station.</p></li>
+          <li class="glow"><span class="num-tag">03</span><h3>Find any record fast</h3><p>Filters by occurred date and other fields help officers and supervisors pull up a record in seconds.</p></li>
+          <li class="glow"><span class="num-tag">04</span><h3>Built for the road</h3><p>Large fields and buttons, a light theme for daylight, a language switch, and the same flow on Android, iOS and Web.</p></li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="process-steps">
+        <p class="eyebrow"><span>07</span>Process</p>
+        <h2>How we got there</h2>
+        <ol class="steps">
+          <li><b>Research</b><span>Interviews with officers and a review of the paper form</span></li>
+          <li><b>Flows</b><span>Mapped the journey and the record life cycle</span></li>
+          <li><b>Wireframes</b><span>Low-fidelity screens for the record form and lists</span></li>
+          <li><b>UI &amp; Prototype</b><span>Visual design and a clickable prototype</span></li>
+          <li><b>Handoff</b><span>Specs and assets for the mobile and web teams</span></li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="results">
+        <p class="eyebrow"><span>08</span>Results</p>
+        <h2>What changed</h2>
+        <!-- Add measured outcomes here if you have them, e.g. average time to file a record, or how many records were filed in the first months. -->
+        <ul class="points">
+          <li class="point glow"><h3>Recorded once</h3><p>Officers file the report on site instead of writing it twice.</p></li>
+          <li class="point glow"><h3>Fewer gaps</h3><p>Required fields and GPS location make records more complete.</p></li>
+          <li class="point glow"><h3>Clear hand-off</h3><p>Supervisors see exactly which records are waiting for review.</p></li>
+        </ul>
+        <h3 class="sub-head">What I learned</h3>
+        <p>Designing for people working at a crash scene means designing for interruption. Every step had to be safe to leave halfway and easy to pick up again.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="pager">
+      <a class="glow" href="works.html"><small>Back to</small><b>All Works</b></a>
+      <a class="glow" href="case-study-template.html"><small>Next case study</small><b>SaaS Dashboard</b><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a>
+    </div>
+    <div class="quote-me glow"><h3>Have a project in mind?</h3><p>Tell me about your product and what you need, and I’ll get back to you with ideas and a plan.</p><div class="cta"><a class="glass" href="index.html#contact" data-link="email"><img src="assets/mail.svg" alt="" width="32" height="27">Email Me</a><a class="glass" href="index.html#contact" data-link="calendar"><img src="assets/call.svg" alt="" width="24" height="24">Schedule Call</a></div></div>
+  </section>
+</main>
+
+<footer>Copyright © <span id="year">2024</span>, Kamalesh. All Rights Reserved.</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
