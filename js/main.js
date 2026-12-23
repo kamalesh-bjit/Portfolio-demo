@@ -5,6 +5,7 @@
 const LINKS = {
   email: '',      // you@example.com
   calendar: '',   // https://cal.com/you or https://calendly.com/you
+  form: '',       // contact form endpoint, e.g. https://formspree.io/f/xxxxxxx (free). Empty: the form opens the visitor's email app, addressed to `email` above
   linkedin: '',
   twitter: '',
   behance: '',
@@ -187,4 +188,70 @@ if (filters.length) {
     show(b.dataset.filter);
   }));
   $('.shown').textContent = `Showing ${cards.length} projects`;
+}
+
+/* Contact form: checks fields as you go, fills the top bar, then sends */
+const ask = $('#ask');
+if (ask) {
+  const f = ask.elements, field = n => f.namedItem(n);
+  const send = $('.send', ask), sent = $('.sent', ask), count = $('#f-count'), source = field('source');
+  const chosen = () => $$('[name=services]:checked', ask).length;
+  const rules = {
+    name: () => field('name').value.trim() ? '' : 'Please enter your name.',
+    email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field('email').value.trim()) ? '' : 'Please enter a valid email address.',
+    services: () => chosen() ? '' : 'Pick at least one service.',
+    message: () => field('message').value.trim().length >= 20 ? '' : 'A few more words, please: at least 20 characters.'
+  };
+  const box = n => n === 'services' ? $('.pick', ask) : field(n);
+  let tried = false;
+  function check(n) {
+    const text = rules[n]();
+    box(n).setAttribute('aria-invalid', !!text);
+    $('#e-' + n).textContent = text;
+    return !text;
+  }
+  function meter() {
+    const done = Object.values(rules).filter(r => !r()).length + !!$('[name=budget]:checked', ask);
+    ask.style.setProperty('--fill', done / 5);
+  }
+  ask.addEventListener('input', e => {
+    const n = e.target.name;
+    if (n === 'message') count.textContent = `${e.target.value.length} / 1000`;
+    if (n === 'source') source.classList.toggle('filled', !!source.value);
+    if (tried && rules[n]) check(n);
+    meter();
+  });
+  ask.addEventListener('focusout', e => { const n = e.target.name; if (rules[n] && n !== 'services' && e.target.value) check(n); });
+  ask.addEventListener('submit', async e => {
+    e.preventDefault();
+    tried = true;
+    const bad = Object.keys(rules).filter(n => !check(n));
+    if (bad.length) { (bad[0] === 'services' ? $('[name=services]', ask) : field(bad[0])).focus(); return; }
+    if (field('_gotcha').value) return;                     // a bot filled the hidden field
+    const data = new FormData(ask), services = data.getAll('services').join(', ');
+    data.set('services', services);
+    data.delete('_gotcha');
+    send.setAttribute('aria-busy', 'true');
+    try {
+      if (LINKS.form) {
+        const r = await fetch(LINKS.form, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error(r.status);
+        $('p', sent).textContent = 'I’ll read it and get back to you soon.';
+      } else if (LINKS.email) {
+        const body = [`Name: ${data.get('name')}`, `Email: ${data.get('email')}`, `Services: ${services}`, `Budget: ${data.get('budget') || 'Not given'}`, `Heard about me via: ${data.get('source') || 'Not given'}`, '', data.get('message')].join('\n');
+        location.href = `mailto:${LINKS.email}?subject=${encodeURIComponent('New project inquiry from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+        $('p', sent).textContent = 'Your email app should open with the message ready. Just press send.';
+      } else { say('Contact form coming soon'); return; }
+      sent.hidden = false;
+      sent.focus();
+      say(LINKS.form ? 'Message sent, thank you!' : 'Opening your email app…');
+    } catch { say('Something went wrong. Please try again, or email me directly.'); }
+    finally { send.removeAttribute('aria-busy'); }
+  });
+  $('.again', ask).addEventListener('click', () => {
+    ask.reset(); tried = false; sent.hidden = true;
+    count.textContent = '0 / 1000'; source.classList.remove('filled');
+    $$('[aria-invalid]', ask).forEach(el => el.removeAttribute('aria-invalid'));
+    meter(); field('name').focus();
+  });
 }

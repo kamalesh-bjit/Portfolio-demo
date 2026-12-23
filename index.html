@@ -162,13 +162,73 @@
   </section>
 
   <section class="wrap" id="contact">
-    <div class="head"><div><h2 class="split">Connect Me</h2><p>Let’s connect! Explore my work and professional updates on LinkedIn, Twitter, Dribbble, and Behance. Feel free to reach out—I’d love to collaborate!</p></div></div>
-    <ul class="social">
-      <li><a href="#contact" data-link="linkedin"><img src="assets/linkedin.svg" alt="" width="32" height="32"><span>LinkedIn</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
-      <li><a href="#contact" data-link="twitter"><img src="assets/x.svg" alt="" width="32" height="32"><span>Twitter</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
-      <li><a href="#contact" data-link="behance"><img src="assets/behance.svg" alt="" width="32" height="32"><span>Behance</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
-      <li><a href="#contact" data-link="dribbble"><img src="assets/dribbble.svg" alt="" width="32" height="32"><span>Dribbble</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
-    </ul>
+    <div class="connect">
+      <aside class="reach">
+        <h2 class="talk">Have a project? <em>Let’s talk!</em></h2>
+        <ul class="promise">
+          <li>Have something confidential? I’m happy to sign an NDA.</li>
+          <li>Got a tough UX challenge? Let’s solve it together.</li>
+          <li>Every message gets a personal reply from me.</li>
+        </ul>
+        <div class="me glow">
+          <img class="face" src="assets/kamalesh.png" alt="" width="64" height="64">
+          <div class="who"><b>Kamalesh</b><span>Senior UI/UX Designer</span></div>
+          <span class="badge"><i></i>Available</span>
+          <div class="me-links"><a class="glass" href="#contact" data-link="calendar"><img src="assets/call.svg" alt="" width="24" height="24">Book a Call</a><a class="glass" href="#contact" data-link="email"><img src="assets/mail.svg" alt="" width="32" height="27">Email Me</a></div>
+        </div>
+        <ul class="trust">
+          <li><img src="assets/pro.svg" alt="" width="40" height="40"><span><b>Dribbble Pro</b>Member</span></li>
+          <li><img src="assets/stars.svg" alt="" width="70" height="11"><span><b>5.0 Rating</b>From clients</span></li>
+          <li><strong>52+</strong><span><b>Happy Clients</b>Worldwide</span></li>
+          <li><strong>10+</strong><span><b>Years</b>Of experience</span></li>
+        </ul>
+        <ul class="social">
+          <li><a href="#contact" data-link="linkedin"><img src="assets/linkedin.svg" alt="" width="32" height="32"><span>LinkedIn</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
+          <li><a href="#contact" data-link="twitter"><img src="assets/x.svg" alt="" width="32" height="32"><span>Twitter</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
+          <li><a href="#contact" data-link="behance"><img src="assets/behance.svg" alt="" width="32" height="32"><span>Behance</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
+          <li><a href="#contact" data-link="dribbble"><img src="assets/dribbble.svg" alt="" width="32" height="32"><span>Dribbble</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></a></li>
+        </ul>
+      </aside>
+
+      <form class="ask glow" id="ask" novalidate>
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <div class="pair">
+          <div class="field"><input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="e-name"><label for="f-name">Full name</label><p class="err" id="e-name"></p></div>
+          <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="e-email"><label for="f-email">Email address</label><p class="err" id="e-email"></p></div>
+        </div>
+        <fieldset class="pick" aria-describedby="e-services">
+          <legend>What do you need? <small>Pick all that apply</small></legend>
+          <label class="chip"><input type="checkbox" name="services" value="Web App"><span>Web App</span></label>
+          <label class="chip"><input type="checkbox" name="services" value="Mobile App"><span>Mobile App</span></label>
+          <label class="chip"><input type="checkbox" name="services" value="Landing Page"><span>Landing Page</span></label>
+          <label class="chip"><input type="checkbox" name="services" value="Design System"><span>Design System</span></label>
+          <label class="chip"><input type="checkbox" name="services" value="Brand Identity"><span>Brand Identity</span></label>
+          <label class="chip"><input type="checkbox" name="services" value="Interaction Design"><span>Interaction Design</span></label>
+          <p class="err" id="e-services"></p>
+        </fieldset>
+        <fieldset class="pick">
+          <legend>Project budget</legend>
+          <label class="chip"><input type="radio" name="budget" value="Under $1k"><span>Under $1k</span></label>
+          <label class="chip"><input type="radio" name="budget" value="$1k – $3k"><span>$1k – $3k</span></label>
+          <label class="chip"><input type="radio" name="budget" value="$3k – $5k"><span>$3k – $5k</span></label>
+          <label class="chip"><input type="radio" name="budget" value="$5k+"><span>$5k+</span></label>
+          <label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+        </fieldset>
+        <div class="field select"><select id="f-source" name="source"><option value="" selected></option><option>Dribbble</option><option>Behance</option><option>LinkedIn</option><option>Google search</option><option>A friend or client</option><option>Other</option></select><label for="f-source">How did you hear about me? <small>(optional)</small></label></div>
+        <div class="field area"><textarea id="f-message" name="message" rows="5" maxlength="1000" placeholder=" " required aria-describedby="e-message f-count"></textarea><label for="f-message">Project details: goals, timeline, links</label><p class="err" id="e-message"></p><span class="count" id="f-count">0 / 1000</span></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="send-row">
+          <button class="send" type="submit"><span class="label">Send Inquiry</span><span class="go"><img src="assets/send.svg" alt="" width="24" height="24"></span></button>
+          <p class="fine">Your details are only used to reply to you.</p>
+        </div>
+        <div class="sent" tabindex="-1" hidden>
+          <span class="tick-ring"><img src="assets/tick.svg" alt="" width="40" height="40"></span>
+          <h3>Thanks, message on its way!</h3>
+          <p>I’ll read it and get back to you soon.</p>
+          <button class="glass again" type="button">Send another message</button>
+        </div>
+      </form>
+    </div>
   </section>
 </main>
 
