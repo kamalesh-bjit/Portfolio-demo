@@ -16,6 +16,7 @@ npx serve .
 | --- | --- |
 | Email, booking and social links | `LINKS` at the top of `js/main.js` |
 | Text, jobs, projects, prices, reviews | `index.html` |
+| All Works page (every case study, with filters) | `works.html`: one `<article class="card">` per project; the comment above the cards explains the fields |
 | Colors, type and layout | `css/style.css` (colors are at the top, in `:root`) |
 | Embedded fonts and hero ring artwork | `css/fonts.css` |
 | Images and icons | `assets/` |
