@@ -91,6 +91,10 @@ a:hover>.go img,button:hover>.go img{animation:fly .5s var(--ease)}
 .tags span{border:1px solid var(--steel);border-radius:16px;padding:3px 8px;transition:color .2s,border-color .2s,background .2s}.tags span:hover{color:#fff;border-color:#fff;background:#ffffff14}
 .tags button{position:relative;padding:4px 8px;text-decoration:underline;text-underline-offset:2px}.tags button::after{content:"";position:absolute;inset:-10px -6px}.tags button:hover{color:#fff}
 .note{margin-top:24px;padding:23px;border:1px solid #1b264599;border-radius:16px;color:var(--ink-3)}
+.note p{color:var(--ink-2)}
+.duties{display:grid;gap:10px;margin-top:16px}
+.duties li{position:relative;padding-left:22px}
+.duties li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:2px;background:#8b8dff;box-shadow:0 0 8px #6366f1}
 .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}.fold>div{overflow:hidden}.fold.open{grid-template-rows:1fr;visibility:visible}
 
 /* Expertise */
