@@ -211,7 +211,7 @@ footer{margin-top:68px;padding:32px 24px;border-top:1px solid #ffffff1f;text-ali
 .chip span{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:99px;border:1px solid #9eaab04d;font-size:15px;font-weight:500;color:var(--ink-2);transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s var(--ease)}
 .chip:hover span{color:#fff;border-color:#ffffffa6}
 .chip input:checked+span{color:#fff;border-color:#a5a7ff;background:linear-gradient(135deg,#6366f159,#8b5cf633);box-shadow:inset 0 0 14px #c6ccff33,0 6px 18px -8px #6366f1}
-.chip input[type=checkbox]:checked+span::before{content:"";width:14px;height:14px;background:url("../assets/tick.svg") 0 0/contain}
+.chip input[type=checkbox]:checked+span::before{content:"";width:14px;height:14px;background:url("/assets/tick.svg") 0 0/contain}
 .chip input:focus-visible+span{outline:2px solid #a5a7ff;outline-offset:3px}
 .chip input:active+span{transform:scale(.96)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
