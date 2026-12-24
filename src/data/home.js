@@ -18,7 +18,7 @@ export const stats = [
 export const jobs = [
   {
     company: 'BJIT, Dhaka, BD', url: 'https://bjitgroup.com/', logo: 'bjit.svg', logoClass: 'bjit',
-    dates: 'Sep 2023 – Present', role: 'Senior UI/UX Designer', team: 'Web-1 Team',
+    dates: 'Sep 2023 – Present', role: 'Lead UI/UX Designer', team: 'Web-1 Team',
     skills: ['Web Application', 'Mobile App', 'Design System', 'Prototype', 'Research', 'Wireframe'],
     summary: 'I lead design for the web and mobile products the Web-1 team builds for clients in Japan, Europe and Bangladesh, from first research to developer handoff.',
     duties: [
