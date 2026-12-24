@@ -118,7 +118,12 @@ function Job({ job, i }) {
           <button type="button" aria-expanded={open} aria-controls={`job${i}`} onClick={() => setOpen(o => !o)}>{open ? 'Less' : 'More'}</button>
         </div>
       </div>
-      <div className={open ? 'fold open' : 'fold'} id={`job${i}`}><div><p className="note">{job.note}</p></div></div>
+      <div className={open ? 'fold open' : 'fold'} id={`job${i}`}><div>
+        <div className="note">
+          <p>{job.summary}</p>
+          {job.duties?.length > 0 && <ul className="duties">{job.duties.map((d, k) => <li key={k}>{d}</li>)}</ul>}
+        </div>
+      </div></div>
     </li>
   );
 }

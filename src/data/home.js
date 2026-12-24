@@ -8,16 +8,75 @@ export const stats = [
   { value: '10', unit: '+', label: 'MVP Product' }
 ];
 
-const skills = ['Web Application', 'Mobile App', 'Design System', 'Prototype', 'Research', 'Wireframe'];
-const note = 'As a Senior Product Designer at BJIT, I worked on a wide variety of branding and web design projects for clients across industries, from tech startups to established businesses.';
-
-// logo: file in public/assets. logoClass sizes the logo (see .co img rules in style.css).
+/*
+  Jobs, newest first.
+    logo       file in public/assets. logoClass sizes the logo (see .co img rules in style.css).
+    skills     the tags beside the role. Six short tags fit best (two rows of three).
+    summary    one or two sentences about the role.
+    duties     what you were responsible for, one line each.
+*/
 export const jobs = [
-  { company: 'BJIT, Dhaka, BD', url: 'https://bjitgroup.com/', logo: 'bjit.svg', logoClass: 'bjit', dates: 'Sep 2023 – Present', role: 'Senior UI/UX Designer', team: 'Web-1 Team', skills, note },
-  { company: 'ConnectNow, UK', url: 'https://connectnow.org.uk/', logo: 'connectnow.svg', logoClass: 'connectnow', dates: 'Nov 2022 – Aug 2023 (10 Mos)', role: 'UI/UX Engineer (Remote)', team: 'Tech Team', skills, note },
-  { company: 'BRAC-Aarong, Dhaka, BD', url: 'https://www.aarong.com/', logo: 'aarong.png', logoClass: 'aarong', dates: 'Apr 2022 – Dec 2022 (9 Mos)', role: 'UI/UX Engineer', team: 'IT Department', skills, note },
-  { company: 'DX Group, Dhaka, BD', url: 'https://www.dx.com.bd/', logo: 'dx.png', logoClass: 'dx', dates: 'Apr 2019 – Mar 2022 (3 Yrs)', role: 'Lead UI/UX Designer', team: 'DX360 Agency', skills, note },
-  { company: 'Xiaomi BD, Dhaka, BD', url: 'https://www.mi.com/bd/', logo: 'xiaomi.png', logoClass: 'xiaomi', dates: 'Oct 2016 – Mar 2019 (2 Yrs 3 Mos)', role: 'Creative Visualizer', team: 'Brand Communication', skills, note }
+  {
+    company: 'BJIT, Dhaka, BD', url: 'https://bjitgroup.com/', logo: 'bjit.svg', logoClass: 'bjit',
+    dates: 'Sep 2023 – Present', role: 'Senior UI/UX Designer', team: 'Web-1 Team',
+    skills: ['Web Application', 'Mobile App', 'Design System', 'Prototype', 'Research', 'Wireframe'],
+    summary: 'I lead design for the web and mobile products the Web-1 team builds for clients in Japan, Europe and Bangladesh, from first research to developer handoff.',
+    duties: [
+      'Run user research, stakeholder workshops and usability tests to set product direction.',
+      'Design end-to-end flows, wireframes and high-fidelity UI for web applications and mobile apps, such as DARC DMP for the Dhaka Metropolitan Police.',
+      'Build and maintain Figma design systems with variables, components and usage guidelines.',
+      'Prototype interactions and review builds with developers so the product ships as designed.',
+      'Mentor junior designers and review their work.'
+    ]
+  },
+  {
+    company: 'ConnectNow, UK', url: 'https://connectnow.org.uk/', logo: 'connectnow.svg', logoClass: 'connectnow',
+    dates: 'Nov 2022 – Aug 2023 (10 Mos)', role: 'UI/UX Engineer (Remote)', team: 'Tech Team',
+    skills: ['Web Platform', 'Responsive UI', 'Prototype', 'Usability Test', 'Handoff', 'Wireframe'],
+    summary: 'Working remotely with the UK tech team, I designed ConnectNow’s web platform and worked closely with developers to bring it to life.',
+    duties: [
+      'Designed user flows, wireframes and responsive screens for desktop, tablet and mobile.',
+      'Built clickable prototypes and ran usability tests to improve key journeys such as onboarding.',
+      'Prepared specs, assets and handoff files, and reviewed front-end builds against the designs.',
+      'Joined sprint planning and reviews with the team across time zones.'
+    ]
+  },
+  {
+    company: 'BRAC-Aarong, Dhaka, BD', url: 'https://www.aarong.com/', logo: 'aarong.png', logoClass: 'aarong',
+    dates: 'Apr 2022 – Dec 2022 (9 Mos)', role: 'UI/UX Engineer', team: 'IT Department',
+    skills: ['E-Commerce', 'Mobile App', 'UI Kit', 'Prototype', 'Research', 'Wireframe'],
+    summary: 'In Aarong’s IT department, I worked on the online shopping experience and the internal tools staff use every day.',
+    duties: [
+      'Redesigned key e-commerce journeys: browsing, product pages, cart and checkout.',
+      'Designed screens for the mobile app and internal web tools.',
+      'Created a shared UI kit to keep Aarong’s digital products consistent with the brand.',
+      'Worked with developers and the marketing team on campaign and seasonal pages.'
+    ]
+  },
+  {
+    company: 'DX Group, Dhaka, BD', url: 'https://www.dx.com.bd/', logo: 'dx.png', logoClass: 'dx',
+    dates: 'Apr 2019 – Mar 2022 (3 Yrs)', role: 'Lead UI/UX Designer', team: 'DX360 Agency',
+    skills: ['Team Lead', 'Web Design', 'Mobile App', 'Branding', 'Prototype', 'Client Pitch'],
+    summary: 'I led the design team at DX360, the group’s digital agency, delivering websites, apps and brand work for local and international clients.',
+    duties: [
+      'Led and mentored a team of designers, and set the quality bar for every project.',
+      'Ran client discovery sessions, presented design concepts and turned feedback into clear direction.',
+      'Designed websites, mobile apps and dashboards from wireframe to final UI.',
+      'Set up the team’s design process, file structure and developer handoff standards.'
+    ]
+  },
+  {
+    company: 'Xiaomi BD, Dhaka, BD', url: 'https://www.mi.com/bd/', logo: 'xiaomi.png', logoClass: 'xiaomi',
+    dates: 'Oct 2016 – Mar 2019 (2 Yrs 3 Mos)', role: 'Creative Visualizer', team: 'Brand Communication',
+    skills: ['Campaigns', 'Social Media', 'Print', 'Retail Display', 'Motion', 'Branding'],
+    summary: 'On Xiaomi Bangladesh’s brand communication team, I created the visuals behind product launches and marketing campaigns.',
+    duties: [
+      'Designed launch campaigns for social media, web banners, print and outdoor ads.',
+      'Created in-store materials such as posters, standees and retail displays.',
+      'Adapted Xiaomi’s global brand guidelines for the local market.',
+      'Produced short motion graphics and promo videos for social channels.'
+    ]
+  }
 ];
 
 export const tools = [
